@@ -23,6 +23,12 @@ body {
     min-height: 100dvh;
   }
 }
+.loader-genially::-webkit-media-controls, .loader-genially::-webkit-media-controls-panel, .loader-genially::-webkit-media-controls-container, .loader-genially::-webkit-media-controls-enclosure, .loader-genially::-webkit-media-controls-play-button, .loader-genially::-webkit-media-controls-overlay-play-button, .loader-genially::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0;
+}
+
 .iframe-container {
   margin: 0;
   width: 100%;
@@ -114,13 +120,13 @@ body {
   font-family: DM;
   font-style: normal;
   font-weight: 400;
-  src: local(DMSans_18pt-Regular), url("../assets/fonts/DmSans/DMSans_18pt-Regular.ttf") format("truetype");
+  src: local(DMSans_18pt-Regular), url("../fonts/DMSans_18pt-Regular.ttf") format("truetype");
 }
 @font-face {
   font-family: DM;
   font-style: normal;
   font-weight: 700;
-  src: local(DMSans_18pt-SemiBold), url("../assets/fonts/DmSans/DMSans_18pt-SemiBold.ttf") format("truetype");
+  src: local(DMSans_18pt-SemiBold), url("../fonts/DMSans_18pt-SemiBold.ttf") format("truetype");
 }
 #onetrust-pc-sdk {
   font-family: "DM";

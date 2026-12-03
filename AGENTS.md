@@ -21,6 +21,7 @@ styles/styles.css        Tailwind entry for the landing page
 styles/centered.tsx      Tailwind plugin providing the `.centered` container
 tailwind.config.js       Tailwind config, using Stanford's Decanter theme
 css/                     Build output (git-ignored, built in CI)
+scripts/optimize-media.py  Compress images / convert WAV to MP3 in course folders
 scss/                    Unused leftover
 .github/workflows/deploy.yml  Build + deploy to GitHub Pages
 <course-folder>/         One exported course per folder (see below)
@@ -76,15 +77,29 @@ fresh export.
   (Firebase web API key, Sentry DSN, analytics IDs) that trip gitleaks (see
   Committing).
 
-### Media optimization (what was done, and how)
+### Media optimization
+
+Use `scripts/optimize-media.py` (needs Python 3, ImageMagick and ffmpeg):
+
+```bash
+scripts/optimize-media.py <course-folder> [...] --dry-run   # preview
+scripts/optimize-media.py <course-folder> [...]             # apply
+```
+
+It backs up every file it changes to a temp folder (path printed at the end).
+`--help` lists options such as `--no-audio`, `--lossless-only` and
+`--mp3-bitrate`. Afterwards, preview the course and play an audio clip. What
+it does:
 
 - Images: ImageMagick (`convert`). Lossless PNG recompression for photos;
   256-color dithered quantization only when the result stays visually
   identical (PSNR ≥ 40 dB); JPEG at quality 82. Keep a file only if it got
   smaller, and keep the filename.
 - Audio: `ffmpeg -i in.wav -ac 1 -c:a libmp3lame -b:a 64k out.mp3`, which works
-  well for voice narration. Requires the Genially reference update described
-  above.
+  well for voice narration. The script also updates the references (the
+  Genially base64 blob and plain-text `.html`/`.js`/`.json`). It skips any WAV
+  whose reference it can't find, and deletes a WAV only once nothing
+  references it.
 - Many images repeat across the PM courses, so optimize by content hash and
   copy each result to every copy.
 
